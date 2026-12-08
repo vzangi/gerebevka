@@ -1,0 +1,35 @@
+extends /layout_admin
+
+block content
+    div(class="container-fluid")
+        div(class="d-flex align-items-center justify-content-between")
+            h3(class="m-0") Участники
+            div 
+                a(class="btn btn-primary" href="/users/add") 
+                    i(class="bi bi-plus-circle me-2")
+                    span Добавить 
+        hr
+        
+        div 
+            table(class="table table-hover")
+                thead
+                    tr
+                        th Имя
+                        th Логин
+                        th 
+                tbody 
+                    each user in users 
+                        if user.role != 'admin'
+                            tr 
+                                td
+                                    a(href=`/users/edit/${user.id}` class="text-decoration-none text-reset")
+                                        span= user.name
+                                td
+                                    a(href=`/users/edit/${user.id}` class="text-decoration-none text-reset")
+                                        span= user.login
+                                td(class="text-end")
+                                    a(href=`/users/remove/${user.id}` class="text-danger remove-user")
+                                        i(class="bi bi-trash")
+
+block scripts 
+  script(src="/js/users_list.js")

@@ -1,0 +1,36 @@
+extends /layout_user
+
+block content
+  div(class="container-fluid")
+    div(class="d-flex align-items-center justify-content-between")
+      h3(class="m-0")= draw.name
+      div 
+    hr
+        
+    div(class="mb-3")
+      h4 Участники
+      div= draw.users.map((u) => u.name).join(', ')
+    
+    div
+      h4 Жребии
+
+      div(class="items")
+        each item, index in draw.items
+          if item.user
+            div(class="d-flex")
+              div(class="d-flex") 
+                div(class="draw selected")
+                  span= item.number
+              div(class="draw-user")
+                span= ` - ${item.user.name}`
+          else
+            div(class="d-flex")
+              div(class="d-flex") 
+                div(class="draw" data-id=item.id)
+                  span= (index+1)
+              div(class="draw-user" data-id=item.id)
+                span(class="text-secondary")  - не выбран
+
+block scripts 
+  link(rel="stylesheet" href="/css/draw.css")
+  script(src="/js/draw_show.js")

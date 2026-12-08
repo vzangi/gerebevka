@@ -1,0 +1,28 @@
+extends /layout_admin
+
+block content
+    div(class="container-fluid")
+        div(class="d-flex align-items-center justify-content-between")
+            h3(class="m-0") Добавление участника
+            div 
+                a(class="text-decoration-none" href="/users") 
+                    span к списку 
+                    i(class="bi bi-arrow-right")
+        hr
+
+        form(method="post") 
+            div(class="form-floating mb-3")
+                input(class="form-control" id="name" name="name" placeholder="Имя" required="")
+                label(for="name") Имя
+            div(class="form-floating mb-3")
+                input(class="form-control" id="login" name="login" placeholder="Логин" required="")
+                label(for="login") Логин
+            div(class="form-floating mb-3")
+                input(class="form-control" id="password" name="password" placeholder="Пароль" required="")
+                label(for="password") Пароль
+
+            button(type="submit" class="btn btn-success") 
+                span Добавить участника
+                
+
+block head 
